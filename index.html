@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b18">
+<title>مكتبة صحيح البخاري</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:#000000;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#ffffff;
+ background-attachment:fixed;
+}
+header{
+ text-align:center;padding:24px 12px;
+ background:#ffffff;
+ border-bottom:1px solid #c4a75b;
+}
+header h1{color:#000000;margin:0;font-size:27px}
+header p{color:#000000;margin:10px 0 0}
+main{max-width:900px;margin:auto;padding:15px}
+button,input{font:inherit}
+button{
+ cursor:pointer;border:1px solid #b99b52;
+ border-radius:10px;padding:11px 15px;
+ background:#eeeeee;color:#000000;margin:3px;
+}
+button:active{transform:scale(.98)}
+button.primary{background:#dddddd;color:#000000;font-weight:bold}
+button:disabled{opacity:.4;cursor:not-allowed}
+.cover{
+ min-height:390px;border:2px solid #c5a75d;
+ border-radius:20px;padding:25px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;
+ background:#ffffff;
+ box-shadow:inset 0 0 35px #c5a75d18;
+}
+.cover .symbol{font-size:65px;color:#000000}
+.cover h2{font-size:32px;color:#000000}
+.panel{
+ background:#ffffff;border:1px solid #cccccc;
+ border-radius:15px;padding:17px;margin:14px 0;
+ box-shadow:0 8px 25px #0003;
+}
+.prayer{
+ text-align:center;line-height:2.1;
+ border:1px solid #c5a75d;border-radius:13px;
+ padding:14px;background:#ffffff;margin:14px 0;
+}
+.prayer strong{color:#000000;font-size:19px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:15px 0}
+nav button.active{background:#c5a75d;color:#182018}
+input{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #b99b52;background:#f7fdff;color:#000000;
+ margin:8px 0;
+}
+.page{line-height:2}
+.hidden{display:none!important}
+.hadith{
+ border-bottom:1px solid #ffffff25;
+ padding:15px 0;line-height:2.1;
+}
+.hadith p{font-size:19px;color:#000000}
+.hadith small{color:#333333}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.muted{color:#444444}
+#status{text-align:center;color:#000000;padding:10px}
+.pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+footer{text-align:center;padding:20px;color:#c5b98e}
+</style>
+</head>
+
+<body>
+<header>
+ <h1>مكتبة صحيح البخاري</h1>
+ <p>الجامع الصحيح للإمام محمد بن إسماعيل البخاري</p>
+</header>
+
+<main>
+<section id="cover" class="cover">
+ <div class="symbol">۞</div>
+ <h2>صحيح البخاري</h2>
+ <p>مكتبة الحديث النبوي الشريف</p>
+ <button class="primary" onclick="openBook()">افتح الكتاب</button>
+</section>
+
+<section id="book" class="hidden">
+ <div class="prayer">
+  <strong>اللهم فرّج كرب أبي 🤍</strong><br>
+  ادعوا له بظهر الغيب، لعلّ دعوةً منكم تفتح له أبواب الفرج.
+ </div>
+
+ <nav>
+  <button class="active" data-page="home">الرئيسية</button>
+  <button data-page="reading">القراءة</button>
+  <button data-page="search">البحث</button>
+  <button data-page="index">الفهرس</button>
+  <button data-page="favorites">المفضلة</button>
+  <button data-page="settings">الإعدادات</button>
+ </nav>
+
+ <div id="status">جاري تحميل المكتبة...</div>
+
+ <section id="home" class="panel page">
+  <h2>أهلاً بك في صحيح البخاري</h2>
+  <p>تصفح الأحاديث وابحث فيها واستمع إلى قراءتها.</p>
+  <p id="count" class="muted"></p>
+  <button class="primary" onclick="showPage('reading')">ابدأ القراءة</button>
+ </section>
+
+ <section id="reading" class="panel page hidden">
+  <h2>قراءة الأحاديث</h2>
+  <div id="hadithList"></div>
+  <div class="pager">
+   <button id="prev" onclick="changePage(-1)">السابق</button>
+   <span id="pageNumber"></span>
+   <button id="next" onclick="changePage(1)">التالي</button>
+  </div>
+ </section>
+
+ <section id="search" class="panel page hidden">
+  <h2>البحث في المكتبة</h2>
+  <input id="searchInput" placeholder="اكتب كلمة أو جزءًا من حديث">
+  <div id="searchResults"></div>
+ </section>
+
+ <section id="index" class="panel page hidden">
+  <h2>فهرس الكتب</h2>
+  <div id="indexList"></div>
+ </section>
+
+ <section id="favorites" class="panel page hidden">
+  <h2>الأحاديث المفضلة</h2>
+  <div id="favoriteList"></div>
+ </section>
+
+ <section id="settings" class="panel page hidden">
+  <h2>الإعدادات والصوت</h2>
+  <button onclick="speakText('مكتبة صحيح البخاري')">استمع للتجربة</button>
+  <button onclick="stopSpeech()">إيقاف الصوت</button>
+  <p class="muted">القراءة الصوتية تعتمد على المكتبة الصوتية.</p>
+
+  <h3>اختيار خلفية التطبيق</h3>
+  <div class="theme-options">
+   <button onclick="setTheme('white')">⚪ أبيض</button>
+   <button onclick="setTheme('black')">⚫ أسود</button>
+   <button onclick="setTheme('red')">🔴 أحمر</button>
+   <button onclick="setTheme('green')">🟢 أخضر</button>
+   <button onclick="setTheme('sky')">🔵 سماوي</button>
+   <button onclick="setTheme('pink')">🌸 وردي</button>
+   <button onclick="setTheme('blue')">🔷 أزرق</button>
+  </div>
+ </section>
+</section>
+</main>
+
+<footer>نسأل الله العلم النافع والعمل الصالح</footer>
+
+<script>
+"use strict";
+
+let hadiths=[];
+let favorites=[];
+let currentPage=0;
+const pageSize=100;
+let selectedBook=null;
+
+const $=id=>document.getElementById(id);
+
+
+const themes = {
+ white: {bg:"#ffffff", panel:"#f4f4f4", text:"#111111", muted:"#555555", button:"#e5e5e5"},
+ black: {bg:"#111111", panel:"#242424", text:"#ffffff", muted:"#cccccc", button:"#383838"},
+ red:   {bg:"#8f1010", panel:"#b42323", text:"#ffffff", muted:"#ffe0e0", button:"#681010"},
+ green: {bg:"#14532d", panel:"#1f6b3d", text:"#ffffff", muted:"#d1fae5", button:"#0b3d20"},
+ sky:   {bg:"#bae6fd", panel:"#e0f2fe", text:"#082f49", muted:"#164e63", button:"#7dd3fc"},
+ pink:  {bg:"#f9c2d9", panel:"#fce7f3", text:"#581c3b", muted:"#831843", button:"#f4a7c5"},
+ blue:  {bg:"#1d4ed8", panel:"#2563eb", text:"#ffffff", muted:"#dbeafe", button:"#1e40af"}
+};
+
+function setTheme(name){
+ const t = themes[name];
+ if(!t) return;
+
+ document.body.style.background = t.bg;
+ document.body.style.color = t.text;
+
+ document.querySelectorAll(".panel, .hadith-card, .card").forEach(el=>{
+  el.style.background = t.panel;
+  el.style.color = t.text;
+ });
+
+ document.querySelectorAll("h1,h2,h3,h4,p,span,label,li").forEach(el=>{
+  el.style.color = el.classList.contains("muted") ? t.muted : t.text;
+ });
+
+ document.querySelectorAll("button").forEach(el=>{
+  el.style.background = t.button;
+  el.style.color = t.text;
+  el.style.borderColor = t.text;
+ });
+
+ localStorage.setItem("bukhariTheme", name);
+}
+
+function loadSavedTheme(){
+ setTheme(localStorage.getItem("bukhariTheme") || "white");
+}
+
+function showStatus(message){$("status").textContent=message}
+
+async function loadLibrary(){
+ try{
+  const response=await fetch("./bukhari.json");
+  if(!response.ok) throw new Error("HTTP "+response.status);
+
+  const data=await response.json();
+  if(!Array.isArray(data.hadiths)) throw new Error("تنسيق المكتبة غير صحيح");
+
+  const sections=data.metadata?.sections||{};
+
+  hadiths=data.hadiths.map(h=>{
+   const bookNo=h.reference?.book||0;
+   return {
+    id:h.hadithnumber,
+    bookNo,
+    book:sections[String(bookNo)]||"صحيح البخاري",
+    text:h.text||""
+   };
+  });
+
+  try{
+   favorites=JSON.parse(localStorage.getItem("bukhariFavorites")||"[]");
+  }catch(e){favorites=[]}
+
+  $("count").textContent="عدد الأحاديث المحملة: "+hadiths.length;
+  showStatus("تم تحميل "+hadiths.length+" حديثًا بنجاح");
+  renderReading();
+  renderIndex();
+ }catch(error){
+  console.error(error);
+  showStatus("تعذر تحميل المكتبة. تأكد من تشغيل الموقع عبر السيرفر.");
+ }
+}
+
+function openBook(){
+ $("cover").classList.add("hidden");
+ $("book").classList.remove("hidden");
+ showPage("home");
+}
+
+function showPage(name){
+ document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
+ $(name).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===name);
+ });
+ if(name==="favorites")renderFavorites();
+ if(name==="reading")renderReading();
+ if(name==="index")renderIndex();
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+function card(h){
+ const saved=favorites.includes(h.id);
+ return `<article class="hadith">
+ <small>الحديث رقم ${h.id} — الكتاب رقم ${h.bookNo}</small>
+ <p>${escapeHTML(h.text)}</p>
+ <div class="actions">
+ <button onclick="speakHadith(${h.id})">🔊 استمع</button>
+ <button onclick="toggleFavorite(${h.id})">${saved?"★ إزالة من المفضلة":"☆ أضف للمفضلة"}</button>
+ </div></article>`;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderReading(){
+ if(!hadiths.length)return;
+ let list=selectedBook===null?hadiths:hadiths.filter(h=>h.bookNo===selectedBook);
+ const total=Math.max(1,Math.ceil(list.length/pageSize));
+ if(currentPage>=total)currentPage=total-1;
+ const start=currentPage*pageSize;
+ $("hadithList").innerHTML=list.slice(start,start+pageSize).map(card).join("");
+ $("pageNumber").textContent="صفحة "+(currentPage+1)+" من "+total;
+ $("prev").disabled=currentPage===0;
+ $("next").disabled=currentPage>=total-1;
+}
+
+function changePage(amount){
+ currentPage=Math.max(0,currentPage+amount);
+ renderReading();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderIndex(){
+ const groups=new Map();
+ hadiths.forEach(h=>{
+  if(!groups.has(h.bookNo))groups.set(h.bookNo,h.book);
+ });
+ $("indexList").innerHTML=[...groups.entries()].map(([num,name])=>
+  `<div class="hadith">
+   <button onclick="openBookSection(${num})">الكتاب ${num} — ${escapeHTML(name)}</button>
+  </div>`
+ ).join("");
+}
+
+function openBookSection(number){
+ selectedBook=number;
+ currentPage=0;
+ showPage("reading");
+ renderReading();
+}
+
+function renderFavorites(){
+ const list=hadiths.filter(h=>favorites.includes(h.id));
+ $("favoriteList").innerHTML=list.length?list.map(card).join(" "):"لم تضف أحاديث للمفضلة بعد.";
+}
+
+function toggleFavorite(id){
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ try{localStorage.setItem("bukhariFavorites",JSON.stringify(favorites));}
+ catch(e){}
+ renderReading();
+ renderFavorites();
+}
+
+$("searchInput").addEventListener("input",()=>{
+ const q=$("searchInput").value.trim();
+ if(!q){$("searchResults").innerHTML="";return;}
+ const results=hadiths.filter(h=>h.text.includes(q)||String(h.id)===q).slice(0,100);
+ $("searchResults").innerHTML=results.length?results.map(card).join(""):"لا توجد نتائج مطابقة.";
+});
+
+
+let arabicVoice = null;
+
+function chooseArabicVoice(){
+ if(!("speechSynthesis" in window)) return;
+
+ const voices = speechSynthesis.getVoices();
+ arabicVoice =
+  voices.find(v => v.lang.toLowerCase() === "ar-eg") ||
+  voices.find(v => v.lang.toLowerCase().startsWith("ar")) ||
+  null;
+}
+
+if("speechSynthesis" in window){
+ speechSynthesis.onvoiceschanged = chooseArabicVoice;
+ chooseArabicVoice();
+}
+
+function speakText(text){
+ if(!("speechSynthesis" in window)){
+  alert("المتصفح لا يدعم القراءة الصوتية.");
+  return;
+ }
+
+ stopSpeech();
+ chooseArabicVoice();
+
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = arabicVoice ? arabicVoice.lang : "ar";
+ if(arabicVoice) utterance.voice = arabicVoice;
+
+ utterance.rate = 0.85;
+ utterance.pitch = 1;
+ utterance.volume = 1;
+
+ speechSynthesis.speak(utterance);
+}
+
+
+let hadithAudio = null;
+
+function speakHadith(id){
+ const h = hadiths.find(x => x.id === id);
+ if(!h) return;
+
+ stopSpeech();
+
+ const number = Number(id);
+ if(!Number.isFinite(number) || number < 1){
+  speakText("الحديث رقم " + h.id + ". " + h.text);
+  return;
+ }
+
+ const url = "https://cdn.hadith.to/bukhari/" +
+             String(number).padStart(4, "0") + ".mp3";
+
+ const audio = new Audio(url);
+ hadithAudio = audio;
+ audio.preload = "auto";
+
+ function fallback(){
+  if(hadithAudio !== audio) return;
+  audio.onerror = null;
+  hadithAudio = null;
+  speakText("الحديث رقم " + h.id + ". " + h.text);
+ }
+
+ audio.onerror = fallback;
+
+ const result = audio.play();
+ if(result && typeof result.catch === "function"){
+  result.catch(fallback);
+ }
+}
+
+function stopSpeech(){
+ if(hadithAudio){
+  hadithAudio.pause();
+  hadithAudio.currentTime = 0;
+  hadithAudio.onerror = null;
+  hadithAudio = null;
+ }
+
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+}
+
+loadSavedTheme();
+loadLibrary();
+</script>
+</body>
+</html>
