@@ -1,0 +1,19 @@
+{
+  "name": "مكتبة صحيح البخاري",
+  "short_name": "صحيح البخاري",
+  "description": "مكتبة صحيح البخاري",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./assets/bukhari-cover.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
