@@ -1043,54 +1043,16 @@ function paperPlayCurrent(){
  function fallbackToSpeech(){
   if(handled || paperAudio !== audio) return;
   handled = true;
-
   audio.onended = null;
   audio.onerror = null;
   audio.pause();
-
   paperAudio = null;
   if(hadithAudio === audio) hadithAudio = null;
-
-  if(!("speechSynthesis" in window)){
-   paperUsingSpeech = false;
-   $("paperAudioStatus").textContent = "الصوت غير مدعوم في هذا المتصفح";
-   updateAudioPlayer();
-   return;
-  }
-
-  paperUsingSpeech = true;
+  paperUsingSpeech = false;
   $("paperAudioStatus").textContent =
-   "قراءة الحديث رقم " + id + " بصوت الجهاز";
-
-  startSpeechText("الحديث رقم " + id + ". " + h.text);
-
-  const utterance = activeUtterance;
-  if(!utterance){
-   paperUsingSpeech = false;
-   $("paperAudioStatus").textContent = "تعذرت قراءة الحديث";
-   updateAudioPlayer();
-   return;
-  }
-
-  utterance.onend = function(){
-  if(activeUtterance === utterance){
-   activeSpeechText = null;
-   activeUtterance = null;
-  }
-  finishSectionSpeech();
+   "تعذر تحميل تسجيل الحديث رقم " + id;
   updateAudioPlayer();
- };
-
-  utterance.onerror = function(){
-  if(activeUtterance === utterance){
-   activeSpeechText = null;
-   activeUtterance = null;
-  }
-  finishSectionSpeech();
-  updateAudioPlayer();
- };
  }
-
  audio.onended = function(){
   if(paperAudio !== audio) return;
 
@@ -1361,13 +1323,13 @@ function speakHadith(id){
  function fallback(){
   if(hadithAudio !== audio) return;
   audio.onerror = null;
+  audio.pause();
   hadithAudio = null;
   currentAudioHadith = id;
-  $("audioTitle").textContent = "قراءة الحديث رقم " + h.id;
-  startSpeechText("الحديث رقم " + h.id + ". " + h.text);
+  $("audioTitle").textContent =
+   "تعذر تحميل تسجيل الحديث رقم " + id;
   updateAudioPlayer();
  }
-
  audio.onerror = fallback;
 
  const result = audio.play();
