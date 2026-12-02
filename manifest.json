@@ -1,19 +1,27 @@
 {
-  "name": "مكتبة صحيح البخاري",
+  "name": "صحيح البخاري",
   "short_name": "صحيح البخاري",
-  "description": "مكتبة صحيح البخاري",
+  "description": "تطبيق صحيح البخاري",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#092c23",
+  "theme_color": "#092c23",
   "icons": [
     {
-      "src": "./assets/bukhari-cover.png",
-      "sizes": "any",
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./index.html"
 }
