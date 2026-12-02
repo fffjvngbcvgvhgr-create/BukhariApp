@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./assets/bukhari-cover.png">
 <meta name="theme-color" content="#101b18">
 <title>مكتبة صحيح البخاري</title>
 
@@ -252,7 +254,198 @@ footer{
  .hadith p{font-size:18px}
  nav button{flex:1 1 28%;font-size:13px;padding:10px 5px}
 }
+
+/* تنسيق سيرة الإمام البخاري */
+#biography {
+  line-height: 2;
+  text-align: right;
+  padding: 16px;
+}
+#biography h2 {
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+#biography h3 {
+  background: var(--accent, #8b6b35);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin: 22px 0 10px;
+  font-size: 17px;
+}
+#biography p {
+  line-height: 2.1;
+  font-size: 16px;
+  margin: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+
 </style>
+
+<!-- AUDIO_PLAYER_COMPACT_FINAL -->
+<style>
+#audioPlayer.audio-player {
+ position:fixed;
+ left:10px;
+ right:10px;
+ bottom:calc(10px + env(safe-area-inset-bottom));
+ width:auto;
+ max-width:900px;
+ margin:0 auto;
+ padding:10px;
+ box-sizing:border-box;
+ z-index:9999;
+ border:1px solid #c5a45d;
+ border-radius:14px;
+ box-shadow:0 4px 18px rgba(0,0,0,.25);
+ text-align:center;
+}
+#audioPlayer.audio-player.hidden {display:none!important}
+#audioPlayer .audio-player-head {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:8px;
+}
+#audioPlayer .audio-player-head strong {
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+#audioPlayer .audio-player-controls {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ margin:8px 0;
+}
+#audioPlayer .audio-player-controls button {
+ min-width:48px;
+ min-height:38px;
+}
+#audioPlayer #audioToggle {min-width:58px;font-size:20px}
+#audioPlayer .audio-player-progress {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font-size:12px;
+}
+#audioPlayer #audioSeek {flex:1;min-width:0;width:100%}
+#audioPlayer button:disabled,
+#audioPlayer input:disabled {opacity:.45}
+</style>
+
+
+<style id="section-only-audio-controls">
+#audioPlayer.section-speech-mode #audioBack,
+#audioPlayer.section-speech-mode #audioForward,
+#audioPlayer.section-speech-mode #audioStop {
+  display: none !important;
+}
+#audioPlayer.section-speech-mode .audio-player-controls {
+  justify-content: center !important;
+}
+</style>
+
+
+<style id="modern-audio-design">
+/* تصميم حديث لمشغلات الصوت */
+.audio-player {
+  border: 1px solid rgba(212,175,55,.45) !important;
+  border-radius: 22px !important;
+  padding: 18px !important;
+  background: linear-gradient(145deg,#123d32,#071f1a) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28) !important;
+}
+
+.audio-player-head {
+  margin-bottom: 16px !important;
+}
+
+.audio-player-head strong {
+  color: #f5df9b !important;
+  font-size: 16px !important;
+}
+
+.audio-player button,
+#biographyAudio button,
+#fatherPrayerAudio button {
+  border: 1px solid rgba(220,190,105,.55) !important;
+  border-radius: 50px !important;
+  min-height: 46px;
+  padding: 10px 17px !important;
+  background: linear-gradient(145deg,#17634d,#0b392d) !important;
+  color: #fff4cf !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.22) !important;
+  transition: transform .18s ease, filter .18s ease !important;
+}
+
+.audio-player button:active,
+#biographyAudio button:active,
+#fatherPrayerAudio button:active {
+  transform: scale(.94);
+  filter: brightness(1.2);
+}
+
+#audioPlayer #audioToggle {
+  width: 62px !important;
+  height: 62px !important;
+  min-width: 62px !important;
+  border-radius: 50% !important;
+  font-size: 25px !important;
+  background: linear-gradient(145deg,#d8b65c,#a77b25) !important;
+  color: #102c22 !important;
+  border: 2px solid #f4dfa0 !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.3) !important;
+}
+
+#audioPlayer #audioBack,
+#audioPlayer #audioForward {
+  min-width: 54px !important;
+  min-height: 48px !important;
+  border-radius: 16px !important;
+  font-size: 14px !important;
+}
+
+#audioPlayer #audioFavorite,
+#audioPlayer #audioClose {
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 5px !important;
+  border-radius: 50% !important;
+}
+
+#audioPlayer .audio-player-controls {
+  gap: 16px !important;
+  margin: 16px 0 !important;
+}
+
+#audioPlayer .audio-player-progress {
+  color: #f1dfb0 !important;
+  gap: 10px !important;
+}
+
+#audioPlayer #audioSeek {
+  accent-color: #d8b65c;
+  cursor: pointer;
+}
+
+#biographyAudio,
+#fatherPrayerAudio {
+  margin: 14px 0 !important;
+}
+
+#biographyAudio button,
+#fatherPrayerAudio button {
+  min-width: 155px;
+  font-size: 15px !important;
+  background: linear-gradient(145deg,#17634d,#0b392d) !important;
+}
+
+</style>
+
 </head>
 
 <body>
@@ -280,6 +473,7 @@ footer{
  <nav>
   <button class="active" data-page="home">الرئيسية</button>
   <button data-page="reading">القراءة</button>
+  <button data-page="biography">سيرة الإمام البخاري</button>
   <button data-page="paper">📖 الكتاب الورقي</button>
   <button data-page="search">البحث</button>
   <button data-page="index">الفهرس</button>
@@ -296,22 +490,85 @@ footer{
   <button class="primary" onclick="showPage('reading')">ابدأ القراءة</button>
  </section>
 
+
+ <section id="biography" class="panel page hidden">
+  <h2>سيرة الإمام محمد بن إسماعيل البخاري رحمه الله</h2>
+
+
+  <div class="actions" id="biographyFontControls">
+    <button type="button" onclick="changeBiographyFont(1)">A+ تكبير الخط</button>
+    <button type="button" onclick="changeBiographyFont(-1)">A- تصغير الخط</button>
+    <button type="button" onclick="resetBiographyFont()">إعادة الحجم</button>
+  </div>
+
+  <div class="actions" id="biographyAudio">
+    <button type="button" onclick="toggleSectionSpeech('biography', this)">🔊 تشغيل السيرة</button>
+  </div>
+
+
+  <h3>الفصل الأول: المولد والنشأة</h3>
+  <p>وُلد الإمام محمد بن إسماعيل البخاري في مدينة بخارى سنة 194 هـ، ونشأ محبًا للعلم والمعرفة. وقد أصبح واحدًا من أشهر علماء الحديث في التاريخ الإسلامي.</p>
+
+  <h3>الفصل الثاني: حب العلم وحفظ الحديث</h3>
+  <p>أحب البخاري طلب العلم منذ صغره، واهتم بحفظ أحاديث النبي ﷺ وفهمها. ولم يكتفِ بالحفظ وحده، بل اهتم بمعرفة أحوال الرواة والتأكد من صحة الروايات.</p>
+
+  <h3>الفصل الثالث: الرحلة في طلب العلم</h3>
+  <p>لم يحصر الإمام البخاري طلبه للعلم في بلده، بل سافر إلى عدد من البلدان الإسلامية، ومنها مكة والمدينة والعراق والشام ومصر. وكان يلتقي بالعلماء ويسمع منهم الحديث ويقارن الروايات.</p>
+
+  <h3>الفصل الرابع: شيوخه ومكانته العلمية</h3>
+  <p>تعلّم الإمام البخاري على أيدي علماء كثيرين، ومن أشهر من أخذ عنهم علي بن المديني وإسحاق بن راهويه وأحمد بن حنبل. واشتهر بقوة الحفظ والدقة في التمييز بين الروايات.</p>
+
+  <h3>الفصل الخامس: تأليف صحيح البخاري</h3>
+  <p>كرّس الإمام البخاري جهدًا كبيرًا لجمع الأحاديث الصحيحة وترتيبها والتحقق من أسانيدها. وألّف كتابه «الجامع الصحيح»، المعروف باسم صحيح البخاري، وأصبح من أشهر كتب الحديث عند المسلمين.</p>
+
+  <h3>الفصل السادس: علمه ومؤلفاته</h3>
+  <p>لم يقتصر عمل الإمام البخاري على كتاب الصحيح، بل ألّف كتبًا أخرى في الحديث والتاريخ، ومنها «الأدب المفرد» و«التاريخ الكبير». وظل علمه محل تقدير العلماء وطلاب العلم.</p>
+
+  <h3>الفصل السابع: وفاته وأثره</h3>
+  <p>بعد حياة حافلة بطلب العلم والتعليم والتأليف، توفي الإمام البخاري سنة 256 هـ في قرية خرتنك بالقرب من سمرقند.</p>
+
+
+  <div class="panel" id="fatherPrayer">
+
+    <div class="actions" id="fatherPrayerAudio">
+      <button type="button" onclick="toggleSectionSpeech('fatherPrayer', this)">🔊 تشغيل الدعاء</button>
+    </div>
+
+    <h3>دعاء لأبي بتفريج الكرب</h3>
+    <p>اللهم فرّج كرب أبي، وأزل همّه، ويسّر أمره، واشرح صدره، وارزقه راحة البال وطمأنينة القلب.</p>
+    <p>اللهم افتح له أبواب الخير والفرج من حيث لا يحتسب، واحفظه واشفه وعافه، واجعل له من كل ضيق مخرجًا ومن كل همّ فرجًا.</p>
+    <p>اللهم آمين يا رب العالمين.</p>
+  </div>
+
+  <h3>خاتمة السيرة</h3>
+  <p>ترك الإمام البخاري أثرًا عظيمًا في خدمة السنة النبوية، وأصبحت سيرته مثالًا في الاجتهاد والصبر والدقة في طلب العلم. رحم الله الإمام البخاري وجزاه خيرًا.</p>
+</section>
+
+ <div id="audioPlayer" class="panel hidden audio-player">
+  <div class="audio-player-head">
+    <strong id="audioTitle">مشغل صوت الحديث</strong>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" id="audioFavorite" disabled>☆</button>
+      <button type="button" id="audioClose" aria-label="إغلاق المشغل">×</button>
+    </div>
+  </div>
+  <div class="audio-player-controls">
+    <button type="button" id="audioBack" disabled>↶ 10</button>
+    <button type="button" id="audioToggle">▶</button>
+    <button type="button" id="audioForward" disabled>10 ↷</button>
+  </div>
+  <div class="audio-player-progress">
+    <span id="audioCurrentTime">0:00</span>
+    <input id="audioSeek" type="range" min="0" max="0" step="0.1" value="0" disabled>
+    <span id="audioDuration">0:00</span>
+  </div>
+</div>
+
  <section id="reading" class="panel page hidden">
   <h2>قراءة الأحاديث</h2>
   <div id="hadithList"></div>
 
-  <div id="audioPlayer" class="panel hidden" style="background:#eaf1e9;text-align:center;border:1px solid #c5a45d">
-   <strong id="audioTitle">مشغل صوت الحديث</strong>
-   <p style="margin:8px">التحكم في تشغيل الحديث</p>
-   <div class="actions" style="justify-content:center">
-    <button onclick="seekAudio(-15)">⏪ 15 ثانية</button>
-    <button onclick="pauseAudio()">⏸ إيقاف مؤقت</button>
-    <button onclick="restartAudio()">↻ إعادة من البداية</button>
-    <button onclick="resumeAudio()">▶ استكمال</button>
-    <button onclick="seekAudio(15)">15 ثانية ⏩</button>
-    <button onclick="stopSpeech()">⏹ إيقاف الصوت</button>
-   </div>
-  </div>
+  
   <div class="pager">
    <button id="prev" onclick="changePage(-1)">السابق</button>
    <span id="pageNumber"></span>
@@ -379,13 +636,9 @@ footer{
   <div style="text-align:center;margin-top:18px;padding:12px;border:1px solid #ad9363;border-radius:8px">
    <strong>القراءة الصوتية للصفحة كاملة</strong>
    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
-    <button onclick="paperSpeakPage()">🔊 قراءة الصفحة</button>
-    <button onclick="paperPauseSpeech()">⏸ إيقاف مؤقت</button>
-    <button onclick="paperResumeSpeech()">▶ استكمال</button>
-    <button onclick="paperRestartSpeech()">↻ إعادة</button>
-    <button onclick="paperStopSpeech()">⏹ إيقاف</button>
+    <button type="button" onclick="paperSpeakPage()">🔊 قراءة الصفحة</button>
    </div>
-   <p id="paperAudioStatus">جاهز للقراءة</p>
+   <p id="paperAudioStatus">جاهز للقراءة — التحكم من المشغل السفلي</p>
   </div>
  </section>
 
@@ -400,7 +653,7 @@ footer{
 let hadiths=[];
 let favorites=[];
 let currentPage=0;
-const pageSize=100;
+const pageSize=1;
 let selectedBook=null;
 
 const $=id=>document.getElementById(id);
@@ -672,7 +925,6 @@ function card(h){
  <button onclick="toggleFavorite(${h.id})">${saved?"★ إزالة من المفضلة":"☆ أضف للمفضلة"}</button>
  </div></article>`;
 }
-
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -704,6 +956,7 @@ let paperPageHadithIds = [];
 let paperAudioQueue = [];
 let paperAudioIndex = 0;
 let paperAudio = null;
+let paperUsingSpeech = false;
 
 function renderPaperPage(){
  if(!hadiths.length){
@@ -741,40 +994,116 @@ function paperChangePage(amount){
 
 function paperPlayCurrent(){
  if(paperAudioIndex >= paperAudioQueue.length){
-  $("paperAudioStatus").textContent = "انتهت تسجيلات الصفحة";
   paperAudio = null;
+  paperUsingSpeech = false;
+  hadithAudio = null;
+  $("paperAudioStatus").textContent = "انتهت قراءة الصفحة";
+  updateAudioPlayer();
   return;
  }
 
- const number = Number(paperAudioQueue[paperAudioIndex]);
+ const id = paperAudioQueue[paperAudioIndex];
+ const h = hadiths.find(x => String(x.id) === String(id));
 
+ if(!h){
+  paperAudioIndex++;
+  paperPlayCurrent();
+  return;
+ }
+
+ const number = Number(id);
  if(!Number.isFinite(number) || number < 1){
-  $("paperAudioStatus").textContent = "رقم الحديث غير صالح";
+  paperAudioIndex++;
+  paperPlayCurrent();
   return;
  }
 
  const url = "https://cdn.hadith.to/bukhari/" +
              String(number).padStart(4, "0") + ".mp3";
 
- paperAudio = new Audio(url);
- $("paperAudioStatus").textContent =
-  "جاري تشغيل تسجيل الحديث رقم " + number;
+ const audio = new Audio(url);
+ paperAudio = audio;
+ hadithAudio = audio;
+ currentAudioHadith = null;
+ paperUsingSpeech = false;
 
- paperAudio.onended = function(){
+ const player = $("audioPlayer");
+ if(player) player.classList.remove("hidden");
+
+ const title = $("audioTitle");
+ if(title) title.textContent = "قراءة صفحة الكتاب — الحديث " + id;
+
+ $("paperAudioStatus").textContent = "جاري تشغيل الحديث رقم " + id;
+
+ bindAudioPlayerAudio(audio);
+ updateAudioPlayer();
+
+ let handled = false;
+
+ function fallbackToSpeech(){
+  if(handled || paperAudio !== audio) return;
+  handled = true;
+
+  audio.onended = null;
+  audio.onerror = null;
+  audio.pause();
+
+  paperAudio = null;
+  if(hadithAudio === audio) hadithAudio = null;
+
+  if(!("speechSynthesis" in window)){
+   paperUsingSpeech = false;
+   $("paperAudioStatus").textContent = "الصوت غير مدعوم في هذا المتصفح";
+   updateAudioPlayer();
+   return;
+  }
+
+  paperUsingSpeech = true;
+  $("paperAudioStatus").textContent =
+   "قراءة الحديث رقم " + id + " بصوت الجهاز";
+
+  startSpeechText("الحديث رقم " + id + ". " + h.text);
+
+  const utterance = activeUtterance;
+  if(!utterance){
+   paperUsingSpeech = false;
+   $("paperAudioStatus").textContent = "تعذرت قراءة الحديث";
+   updateAudioPlayer();
+   return;
+  }
+
+  utterance.onend = function(){
+  if(activeUtterance === utterance){
+   activeSpeechText = null;
+   activeUtterance = null;
+  }
+  finishSectionSpeech();
+  updateAudioPlayer();
+ };
+
+  utterance.onerror = function(){
+  if(activeUtterance === utterance){
+   activeSpeechText = null;
+   activeUtterance = null;
+  }
+  finishSectionSpeech();
+  updateAudioPlayer();
+ };
+ }
+
+ audio.onended = function(){
+  if(paperAudio !== audio) return;
+
+  paperAudio = null;
+  if(hadithAudio === audio) hadithAudio = null;
+
   paperAudioIndex++;
   paperPlayCurrent();
  };
 
- paperAudio.onerror = function(){
-  $("paperAudioStatus").textContent =
-   "تعذر تحميل تسجيل الحديث رقم " + number;
-  paperAudio = null;
- };
+ audio.onerror = fallbackToSpeech;
 
- paperAudio.play().catch(function(){
-  $("paperAudioStatus").textContent =
-   "تعذر تشغيل التسجيل. اضغط قراءة الصفحة وحاول مرة أخرى";
- });
+ audio.play().catch(fallbackToSpeech);
 }
 
 function paperSpeakPage(){
@@ -795,20 +1124,13 @@ function paperSpeakPage(){
 }
 
 function paperPauseSpeech(){
- if(paperAudio && !paperAudio.paused){
-  paperAudio.pause();
-  $("paperAudioStatus").textContent = "تم الإيقاف المؤقت";
- }
+ pauseAudio();
+ $("paperAudioStatus").textContent = "تم الإيقاف المؤقت";
 }
 
 function paperResumeSpeech(){
- if(paperAudio && paperAudio.paused){
-  paperAudio.play().then(function(){
-   $("paperAudioStatus").textContent = "تم استكمال التسجيل";
-  }).catch(function(){
-   $("paperAudioStatus").textContent = "تعذر استكمال التسجيل";
-  });
- }
+ resumeAudio();
+ $("paperAudioStatus").textContent = "تم استكمال القراءة";
 }
 
 function paperRestartSpeech(){
@@ -816,19 +1138,10 @@ function paperRestartSpeech(){
 }
 
 function paperStopSpeech(){
- if(paperAudio){
-  paperAudio.onended = null;
-  paperAudio.onerror = null;
-  paperAudio.pause();
-  paperAudio.currentTime = 0;
-  paperAudio = null;
- }
-
- paperAudioQueue = [];
- paperAudioIndex = 0;
+ stopSpeech();
 
  const status = $("paperAudioStatus");
- if(status) status.textContent = "تم إيقاف التسجيل";
+ if(status) status.textContent = "تم إيقاف القراءة";
 }
 
 function renderIndex(){
@@ -904,13 +1217,44 @@ function startSpeechText(text){
  activeUtterance.pitch = 1;
  activeUtterance.volume = 1;
 
+ const utterance = activeUtterance;
+
+ utterance.onstart = function(){
+  updateAudioPlayer();
+ };
+
+ utterance.onpause = function(){
+  updateAudioPlayer();
+ };
+
+ utterance.onresume = function(){
+  updateAudioPlayer();
+ };
+
+ utterance.onend = function(){
+  if(activeUtterance === utterance){
+   activeSpeechText = null;
+   activeUtterance = null;
+  }
+  updateAudioPlayer();
+ };
+
+ utterance.onerror = function(){
+  if(activeUtterance === utterance){
+   activeSpeechText = null;
+   activeUtterance = null;
+  }
+  updateAudioPlayer();
+ };
+
  const player = $("audioPlayer");
  if(player) player.classList.remove("hidden");
 
  const title = $("audioTitle");
  if(title) title.textContent = "القراءة الصوتية";
+ updateAudioPlayer();
 
- speechSynthesis.speak(activeUtterance);
+ speechSynthesis.speak(utterance);
 }
 
 function speakText(text){
@@ -926,11 +1270,14 @@ let hadithAudio = null;
 let currentAudioHadith = null;
 let activeSpeechText = null;
 let activeUtterance = null;
+let sectionSpeechKey = null;
+let sectionSpeechButton = null;
 
 function showAudioPlayer(id){
  const player = $("audioPlayer");
  if(player) player.classList.remove("hidden");
  $("audioTitle").textContent = "تشغيل الحديث رقم " + id;
+ updateAudioPlayer();
 }
 
 function pauseAudio(){
@@ -966,20 +1313,24 @@ function restartAudio(){
 }
 
 function seekAudio(seconds){
- if(!hadithAudio){
-  alert("التقديم والإرجاع متاحان عند تشغيل ملف MP3.");
+ const a = hadithAudio || paperAudio;
+
+ if(!a){
+  alert("لا يوجد ملف صوت يعمل حاليًا.");
   return;
  }
 
- if(!Number.isFinite(hadithAudio.duration)){
-  alert("انتظر حتى يتم تحميل الصوت.");
+ if(!Number.isFinite(a.duration) || a.duration <= 0){
+  alert("انتظر حتى يتم تحميل مدة الصوت.");
   return;
  }
 
- hadithAudio.currentTime = Math.max(
+ a.currentTime = Math.max(
   0,
-  Math.min(hadithAudio.duration, hadithAudio.currentTime + seconds)
+  Math.min(a.duration, a.currentTime + seconds)
  );
+
+ updateAudioPlayer();
 }
 
 function speakHadith(id){
@@ -1001,6 +1352,7 @@ function speakHadith(id){
 
  const audio = new Audio(url);
  hadithAudio = audio;
+ bindAudioPlayerAudio(audio);
  audio.preload = "auto";
  audio.onended = function(){
   $("audioTitle").textContent = "انتهى الحديث رقم " + id;
@@ -1010,8 +1362,10 @@ function speakHadith(id){
   if(hadithAudio !== audio) return;
   audio.onerror = null;
   hadithAudio = null;
+  currentAudioHadith = id;
   $("audioTitle").textContent = "قراءة الحديث رقم " + h.id;
-  speakText("الحديث رقم " + h.id + ". " + h.text);
+  startSpeechText("الحديث رقم " + h.id + ". " + h.text);
+  updateAudioPlayer();
  }
 
  audio.onerror = fallback;
@@ -1022,7 +1376,49 @@ function speakHadith(id){
  }
 }
 
+function pauseSpeech(){
+ if(hadithAudio){
+  hadithAudio.pause();
+  $("audioTitle").textContent = "القراءة متوقفة مؤقتًا";
+  return;
+ }
+
+ if("speechSynthesis" in window){
+  speechSynthesis.pause();
+ }
+}
+
+function resumeSpeech(){
+ if(hadithAudio){
+  const result = hadithAudio.play();
+  if(result && typeof result.catch === "function"){
+   result.catch(()=> {
+    $("audioTitle").textContent = "تعذر استكمال الصوت";
+   });
+  }
+  return;
+ }
+
+ if("speechSynthesis" in window){
+  speechSynthesis.resume();
+ }
+}
+
 function stopSpeech(){
+ finishSectionSpeech();
+
+ if(typeof paperAudio !== "undefined" && paperAudio){
+  paperAudio.onended = null;
+  paperAudio.onerror = null;
+  paperAudio.pause();
+  paperAudio.currentTime = 0;
+  paperAudio = null;
+ }
+
+ if(typeof paperUsingSpeech !== "undefined") paperUsingSpeech = false;
+ if(typeof paperAudioQueue !== "undefined") paperAudioQueue = [];
+ if(typeof paperAudioIndex !== "undefined") paperAudioIndex = 0;
+
  if(hadithAudio){
   hadithAudio.pause();
   hadithAudio.currentTime = 0;
@@ -1040,11 +1436,302 @@ function stopSpeech(){
 
  const player = $("audioPlayer");
  if(player) player.classList.add("hidden");
+
+ updateAudioPlayer();
 }
 
+
+
+let biographyFontSize = 17;
+
+try {
+ biographyFontSize = Math.max(13, Math.min(30,
+  Number(localStorage.getItem("biographyFontSize")) || 17
+ ));
+} catch(e) {}
+
+function changeBiographyFont(amount){
+ biographyFontSize = Math.max(13, Math.min(30, biographyFontSize + amount));
+ try { localStorage.setItem("biographyFontSize", biographyFontSize); } catch(e) {}
+ applyBiographyFont();
+}
+
+function resetBiographyFont(){
+ biographyFontSize = 17;
+ try { localStorage.setItem("biographyFontSize", 17); } catch(e) {}
+ applyBiographyFont();
+}
+
+function applyBiographyFont(){
+ const section = $("biography");
+ if(!section) return;
+ section.querySelectorAll("p").forEach(p => {
+  p.style.fontSize = biographyFontSize + "px";
+ });
+}
+
+
+function playRecordedSection(url, title){
+ stopSpeech();
+
+ const audio = new Audio(url);
+ hadithAudio = audio;
+ bindAudioPlayerAudio(audio);
+ audio.preload = "auto";
+
+ const player = $("audioPlayer");
+ if(player) player.classList.remove("hidden");
+
+ const titleElement = $("audioTitle");
+ if(titleElement) titleElement.textContent = title;
+
+ audio.onerror = function(){
+  if(hadithAudio === audio) hadithAudio = null;
+  if(titleElement) titleElement.textContent = "التسجيل غير متوفر";
+  alert("ملف التسجيل غير موجود. نحتاج تسجيل MP3 بصوت القارئ.");
+ };
+
+ audio.onended = function(){
+  if(titleElement) titleElement.textContent = "انتهى " + title;
+ };
+
+ const result = audio.play();
+ if(result && result.catch){
+  result.catch(function(){
+   if(hadithAudio === audio) hadithAudio = null;
+   alert("تعذر تشغيل التسجيل.");
+  });
+ }
+}
+
+
+function finishSectionSpeech(){
+ const player = $("audioPlayer");
+ if(player) player.classList.remove("section-speech-mode");
+ if(sectionSpeechButton){
+  sectionSpeechButton.textContent = "🔊 تشغيل";
+  sectionSpeechButton = null;
+ }
+ sectionSpeechKey = null;
+}
+
+function toggleSectionSpeech(sectionId, button){
+ if(!("speechSynthesis" in window)){
+  alert("المتصفح لا يدعم القراءة الصوتية.");
+  return;
+ }
+
+ if(sectionSpeechKey === sectionId && activeUtterance){
+  if(speechSynthesis.paused){
+   speechSynthesis.resume();
+   button.textContent = "⏸ إيقاف مؤقت";
+  }else if(speechSynthesis.speaking){
+   speechSynthesis.pause();
+   button.textContent = "▶ استكمال";
+  }
+  return;
+ }
+
+ const section = document.getElementById(sectionId);
+ if(!section) return;
+
+ const text = Array.from(section.querySelectorAll("h2,h3,p"))
+  .map(el => el.textContent.trim())
+  .filter(Boolean)
+  .join(". ");
+
+ if(!text) return;
+
+ stopSpeech();
+ const player = $("audioPlayer");
+ if(player) player.classList.add("section-speech-mode");
+ sectionSpeechKey = sectionId;
+ sectionSpeechButton = button;
+ button.textContent = "⏸ إيقاف مؤقت";
+ startSpeechText(text);
+}
+
+function speakDistressDua() {
+  playRecordedSection("assets/audio/father-prayer.mp3", "دعاء تفريج الكرب");
+}
+
+function speakFatherPrayer() {
+  playRecordedSection("assets/audio/father-prayer.mp3", "دعاء الوالد");
+}
+
+
+function speakArabicChrome(text, title) {
+  if (!("speechSynthesis" in window)) {
+    alert("المتصفح لا يدعم القراءة الصوتية. افتح التطبيق في Google Chrome.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ar-EG";
+  utterance.rate = 0.9;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  function chooseArabicVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const arabicVoices = voices.filter(v =>
+      v.lang && v.lang.toLowerCase().startsWith("ar")
+    );
+
+    const voice =
+      arabicVoices.find(v => v.lang.toLowerCase() === "ar-eg") ||
+      arabicVoices.find(v => v.lang.toLowerCase() === "ar-sa") ||
+      arabicVoices[0];
+
+    if (voice) utterance.voice = voice;
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  const voices = window.speechSynthesis.getVoices();
+
+  if (voices.length) {
+    chooseArabicVoice();
+  } else {
+    window.speechSynthesis.onvoiceschanged = function () {
+      window.speechSynthesis.onvoiceschanged = null;
+      chooseArabicVoice();
+    };
+
+    // محاولة ثانية لو Chrome لم يرسل حدث الأصوات
+    setTimeout(() => {
+      if (window.speechSynthesis.speaking ||
+          window.speechSynthesis.pending) return;
+      chooseArabicVoice();
+    }, 800);
+  }
+}
+
+
+function speakBiography() {
+  playRecordedSection("assets/audio/biography.mp3", "سيرة الإمام البخاري");
+}
+
+function pauseBiography(){
+ pauseAudio();
+}
+
+function resumeBiography(){
+ resumeAudio();
+}
+
+function stopBiography(){
+ stopSpeech();
+}
+
+
+
+// AUDIO_PLAYER_COMPACT_FINAL
+function audioTimeText(seconds){
+ if(!Number.isFinite(seconds)||seconds<0) seconds=0;
+ return Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0");
+}
+
+function updateAudioPlayer(){
+ const a=hadithAudio || paperAudio;
+ const seek=$("audioSeek");
+ const current=$("audioCurrentTime");
+ const duration=$("audioDuration");
+ const toggle=$("audioToggle");
+ const favorite=$("audioFavorite");
+
+ if(a && Number.isFinite(a.duration) && a.duration>0){
+  seek.disabled=false;
+  seek.max=a.duration;
+  seek.value=a.currentTime||0;
+  current.textContent=audioTimeText(a.currentTime);
+  duration.textContent=audioTimeText(a.duration);
+  $("audioBack").disabled=false;
+  $("audioForward").disabled=false;
+ }else{
+  seek.disabled=true;
+  seek.value=0;
+  current.textContent="0:00";
+  duration.textContent="0:00";
+  $("audioBack").disabled=true;
+  $("audioForward").disabled=true;
+ }
+
+ const audioPlaying=a&&!a.paused;
+ const speechPlaying=("speechSynthesis" in window)&&
+  speechSynthesis.speaking&&!speechSynthesis.paused;
+ toggle.textContent=(audioPlaying||speechPlaying)?"⏸":"▶";
+
+ favorite.disabled=currentAudioHadith==null;
+ favorite.textContent=(currentAudioHadith!=null&&
+  favorites.includes(currentAudioHadith))?"★":"☆";
+}
+
+function bindAudioPlayerAudio(audio){
+ ["loadedmetadata","timeupdate","durationchange","play","pause","ended"].forEach(
+  e=>audio.addEventListener(e,updateAudioPlayer)
+ );
+ updateAudioPlayer();
+}
+
+function setupAudioPlayerControls(){
+ $("audioSeek").addEventListener("input",function(){
+  const a=hadithAudio || paperAudio;
+  if(a&&Number.isFinite(a.duration)&&a.duration>0){
+   a.currentTime=Number(this.value);
+   updateAudioPlayer();
+  }
+ });
+
+ $("audioBack").addEventListener("click",()=>seekAudio(-10));
+ $("audioForward").addEventListener("click",()=>seekAudio(10));
+
+ $("audioToggle").addEventListener("click",function(){
+  if(hadithAudio){
+   hadithAudio.paused?resumeAudio():pauseAudio();
+  }else if("speechSynthesis" in window&&activeSpeechText){
+   speechSynthesis.paused?resumeAudio():pauseAudio();
+  }
+  updateAudioPlayer();
+ });
+
+ $("audioFavorite").addEventListener("click",function(){
+  if(currentAudioHadith==null)return;
+  toggleFavorite(currentAudioHadith);
+  updateAudioPlayer();
+ });
+
+ $("audioClose").addEventListener("click",function(){
+  stopSpeech();
+  $("audioPlayer").classList.add("hidden");
+  updateAudioPlayer();
+ });
+ updateAudioPlayer();
+}
+
+applyBiographyFont();
 loadSavedTheme();
 loadFontSize();
 loadLibrary();
+setupAudioPlayerControls();
 </script>
+
+<footer id="appLegalLinks" style="margin:24px auto 90px;padding:16px;text-align:center;font-size:14px;color:#d9c78f">
+  <a href="./privacy.html" style="color:inherit;margin:0 10px">سياسة الخصوصية</a>
+  <span>•</span>
+  <a href="./terms.html" style="color:inherit;margin:0 10px">شروط الاستخدام</a>
+</footer>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("تعذر تسجيل Service Worker:", error);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
